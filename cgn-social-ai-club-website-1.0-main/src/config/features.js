@@ -16,15 +16,21 @@ export const FEATURES = {
     cookieBanner: true,  // consent banner + footer link; gates the tools listed in OPTIONAL_SERVICES (utils/consent.js)
 };
 
-// Recruiting banner on the homepage + application page wording.
-// Before `applicationsOpenAt` the site says "applications open on …";
-// from that moment on it switches to "apply now" automatically.
+// Recruiting: homepage banner + pill, and the application button on /application.
+// - bannerEnabled: shows the "apply now" banner and the pill above the hero logo.
+// - applicationsOpen: master switch. false = the application page says applications are closed
+//   and hides the application-form button, regardless of the date.
+// - applicationsOpenAt: with applicationsOpen true, before this moment the site says
+//   "applications open on …"; from then on it switches to "apply now" automatically.
 export const RECRUITING = {
-    bannerEnabled: true,
+    bannerEnabled: false,
+    applicationsOpen: false,
     applicationsOpenAt: '2026-10-01T00:00:00+02:00',
 };
 
-export const areApplicationsOpen = () => Date.now() >= new Date(RECRUITING.applicationsOpenAt).getTime();
+export const areApplicationsOpen = () => RECRUITING.applicationsOpen && Date.now() >= new Date(RECRUITING.applicationsOpenAt).getTime();
+// 'open' | 'soon' (switched on, opening date not reached yet) | 'closed'
+export const applicationsPhase = () => !RECRUITING.applicationsOpen ? 'closed' : areApplicationsOpen() ? 'open' : 'soon';
 
 export const SITE_POPUP = {
     enabled: false,

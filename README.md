@@ -218,6 +218,8 @@ Legal pages (privacy, imprint) have their text directly inside their page files.
 
 The banner below the homepage hero is `src/components/sections/RecruitingBanner.jsx`. A small announcement pill above the hero logo (`src/components/ui/RecruitingPill.jsx`, texts `home.recruiting.pillBefore` / `pillOpen`) makes sure visitors notice it in the first view; clicking it scrolls down to the banner. Both follow the same `RECRUITING` switch. Before the date in `RECRUITING.applicationsOpenAt` (in `src/config/features.js`), it says "Applications open on …" with a "See what to expect" button. The application page then says "Applications open on …" and hides the application-form button. From that date on, both switch to "Apply now" automatically, with no deploy needed.
 
+**Switching applications on and off:** in `RECRUITING` (`src/config/features.js`), `applicationsOpen` is the master switch for the application button (`true` = open, `false` = the page says applications are closed) and `bannerEnabled` shows or hides the homepage banner and pill. To open a new round: set `applicationsOpen: true` and `bannerEnabled: true`, and set `applicationsOpenAt` to the start date (before it the site says "opens on …"; the dates in the texts `statusTitleBefore`/`pillBefore` in `translations.js` must match).
+
 For a new semester:
 1. Set the new date in `RECRUITING.applicationsOpenAt`.
 2. Update the texts under `home.recruiting` (kicker, title, texts, buttons) and `pages.application.statusTitleBefore` / `statusSubtitleBefore` in `translations.js`, in **both** languages. Keep ` ` between the day and the month (e.g. `1 October`) so the date never breaks across two lines.

@@ -11,7 +11,7 @@ import CTASection from '../components/sections/CTASection';
 import { Rocket, Target, Brain, Lightbulb, Users, TrendingUp, GraduationCap, X } from 'lucide-react';
 import Seo from '../components/ui/Seo';
 import { useLocale } from '../i18n/LocaleContext';
-import { SITE_POPUP, areApplicationsOpen } from '../config/features';
+import { SITE_POPUP, areApplicationsOpen, applicationsPhase } from '../config/features';
 import { assetUrl } from '../utils/assetUrl';
 
 const APPLICATION_FORM_URL = 'https://tally.so/r/dWrOqD';
@@ -22,7 +22,9 @@ export default function ApplicationPage() {
     const stepRefs = useRef([]);
     const connectorRefs = useRef([]);
     const applicationsOpen = areApplicationsOpen();
-    const statusTitle = applicationsOpen ? t.pages.application.statusTitle : t.pages.application.statusTitleBefore;
+    const phase = applicationsPhase();
+    const statusTitle = { open: t.pages.application.statusTitle, soon: t.pages.application.statusTitleBefore, closed: t.pages.application.statusTitleClosed }[phase];
+    const statusSubtitle = { open: t.pages.application.statusSubtitle, soon: t.pages.application.statusSubtitleBefore, closed: t.pages.application.statusSubtitleClosed }[phase];
     const statusTitleWords = statusTitle.split(' ');
     const statusTitleWithPreferredBreak = statusTitleWords.length <= 1
         ? statusTitle
@@ -124,9 +126,7 @@ export default function ApplicationPage() {
                     as="h1"
                     badge={t.pages.application.journeyBadge}
                     title={statusTitleWithPreferredBreak}
-                    subtitle={applicationsOpen
-                        ? t.pages.application.statusSubtitle
-                        : t.pages.application.statusSubtitleBefore}
+                    subtitle={statusSubtitle}
                 />
 
                 <div className="application-journey relative mx-auto max-w-4xl">
