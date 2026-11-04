@@ -23,7 +23,7 @@ This README is written for whoever maintains the site next. You don't need to be
 You need **Node.js 20 or newer** (check with `node -v`) and git.
 
 ```sh
-git clone https://github.com/CGNSocialAIClub/website.git
+git clone https://github.com/CGNSocialAIClub/cgn-social-ai-website.git
 cd website/cgn-social-ai-club-website-1.0-main   # all code lives in this subfolder
 npm install
 npm run dev                                      # opens http://localhost:5173
@@ -251,7 +251,7 @@ The email `contact@cologne-socialaiclub.de` is written directly in several files
 
 | Piece | Where |
 |---|---|
-| Code | GitHub: `CGNSocialAIClub/website`, branch `main` |
+| Code | GitHub: `CGNSocialAIClub/cgn-social-ai-website`, branch `main` |
 | Hosting | Cloudflare Workers (static assets), configured in `wrangler.jsonc` |
 | Domain | `cologne-socialaiclub.de`, connected in Cloudflare under the Worker's **Settings → Domains & Routes** |
 
