@@ -140,7 +140,7 @@ export default function TeamMemberCard({ member, showDepartment = true, showRole
                         </p>
                     )}
                 </div>
-                {showDepartment && (
+                {showDepartment && departmentLabel && (
                     <div className="mt-auto pt-2 flex">
                         <span className="inline-block px-3 py-1 rounded-full bg-[var(--bg-surface-subtle)] text-[var(--text-secondary)] text-[length:var(--type-micro)] font-medium border border-[var(--border-subtle)] uppercase tracking-wide leading-none">
                             {departmentLabel}
